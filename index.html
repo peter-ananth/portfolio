@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P N Peter Ananth — Portfolio</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --purple-50: #EEEDFE; --purple-200: #AFA9EC; --purple-400: #7F77DD; --purple-600: #534AB7; --purple-800: #3C3489; --purple-900: #26215C;
+    --teal-50: #E1F5EE; --teal-200: #5DCAA5; --teal-600: #0F6E56; --teal-800: #085041;
+    --gray-50: #F1EFE8; --gray-100: #D3D1C7; --gray-400: #888780; --gray-600: #5F5E5A; --gray-800: #444441;
+    --coral-50: #FAECE7; --coral-200: #F0997B; --coral-600: #993C1D; --coral-800: #712B13;
+    --amber-50: #FAEEDA; --amber-200: #EF9F27; --amber-600: #854F0B;
+    --blue-50: #E6F1FB; --blue-200: #85B7EB; --blue-600: #185FA5; --blue-800: #0C447C;
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f4f0;
+    --bg-tertiary: #f8f7f4;
+    --text-primary: #1a1a1a;
+    --text-secondary: #666666;
+    --border: rgba(0,0,0,0.12);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--bg-primary);
+    border-bottom: 0.5px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between; height: 56px;
+  }
+  .nav-brand {
+    font-size: 15px; font-weight: 500;
+    color: var(--text-primary);
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .nav-avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--purple-50); color: var(--purple-800);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 500; flex-shrink: 0;
+  }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a {
+    font-size: 13px; color: var(--text-secondary);
+    text-decoration: none; transition: color 0.15s;
+  }
+  .nav-links a:hover { color: var(--purple-600); }
+
+  /* HERO */
+  .hero {
+    background: var(--bg-primary);
+    border-bottom: 0.5px solid var(--border);
+    padding: 4rem 2rem 3.5rem;
+    text-align: center;
+  }
+  .hero-avatar {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: var(--purple-50); color: var(--purple-800);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; font-weight: 500; margin: 0 auto 1.5rem;
+    border: 2px solid var(--purple-200);
+  }
+  .hero h1 { font-size: 28px; font-weight: 500; margin-bottom: 0.4rem; }
+  .hero-sub { font-size: 15px; color: var(--text-secondary); margin-bottom: 1.5rem; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 1.75rem; }
+  .badge {
+    font-size: 12px; padding: 4px 12px; border-radius: 20px;
+    border: 0.5px solid transparent;
+  }
+  .badge-purple { background: var(--purple-50); color: var(--purple-800); border-color: var(--purple-200); }
+  .badge-teal   { background: var(--teal-50);   color: var(--teal-800);   border-color: var(--teal-200); }
+  .badge-coral  { background: var(--coral-50);  color: var(--coral-800);  border-color: var(--coral-200); }
+  .badge-amber  { background: var(--amber-50);  color: var(--amber-600);  border-color: var(--amber-200); }
+  .hero-contact { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; color: var(--text-secondary);
+    text-decoration: none; padding: 6px 14px;
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-secondary);
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .contact-link:hover { border-color: var(--purple-400); color: var(--purple-600); }
+
+  /* MAIN */
+  main { max-width: 860px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+  section { margin-bottom: 3rem; }
+  .section-heading {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--text-secondary);
+    margin-bottom: 1.25rem;
+    padding-bottom: 8px;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  /* ABOUT */
+  .about-text { font-size: 15px; line-height: 1.8; color: var(--text-primary); }
+
+  /* STATS */
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 3rem; }
+  .stat-card { background: var(--bg-secondary); border-radius: 8px; padding: 1rem; text-align: center; }
+  .stat-num { font-size: 22px; font-weight: 500; color: var(--purple-600); }
+  .stat-lbl { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+  .skill-card {
+    background: var(--bg-primary);
+    border: 0.5px solid var(--border);
+    border-radius: 12px; padding: 1rem 1.25rem;
+  }
+  .skill-dot {
+    width: 28px; height: 28px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; margin-bottom: 10px;
+  }
+  .skill-label { font-size: 13px; font-weight: 500; color: var(--text-primary); margin-bottom: 4px; }
+  .skill-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .project-card {
+    background: var(--bg-primary);
+    border: 0.5px solid var(--border);
+    border-radius: 12px; padding: 1.25rem;
+    display: flex; flex-direction: column; gap: 10px;
+    transition: border-color 0.15s;
+  }
+  .project-card:hover { border-color: var(--purple-400); }
+  .project-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .project-title { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+  .project-tag { font-size: 11px; padding: 2px 8px; border-radius: 20px; background: var(--teal-50); color: var(--teal-800); white-space: nowrap; }
+  .project-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+  .project-lang { font-size: 11px; color: var(--text-secondary); display: flex; align-items: center; gap: 5px; margin-top: auto; }
+  .lang-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--amber-200); flex-shrink: 0; }
+  .gh-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; color: var(--purple-600);
+    text-decoration: none; margin-top: 4px;
+  }
+  .gh-link:hover { text-decoration: underline; }
+
+  /* EDUCATION */
+  .edu-card {
+    background: var(--bg-primary);
+    border: 0.5px solid var(--border);
+    border-radius: 12px; padding: 1.25rem 1.5rem;
+    display: flex; align-items: flex-start; gap: 16px;
+  }
+  .edu-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--purple-50); color: var(--purple-800);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .edu-title { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+  .edu-sub { font-size: 13px; color: var(--text-secondary); margin-bottom: 6px; }
+  .edu-gpa { display: inline-block; font-size: 12px; padding: 2px 10px; background: var(--teal-50); color: var(--teal-800); border-radius: 20px; }
+
+  /* LIST ITEMS */
+  .list-cards { display: flex; flex-direction: column; gap: 10px; }
+  .list-item {
+    background: var(--bg-primary);
+    border: 0.5px solid var(--border);
+    border-radius: 8px; padding: 0.75rem 1.25rem;
+    display: flex; align-items: center; gap: 12px; font-size: 13px;
+  }
+  .list-icon { width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+  .list-name { font-weight: 500; color: var(--text-primary); }
+  .list-org { font-size: 12px; color: var(--text-secondary); }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 2rem;
+    font-size: 12px; color: var(--text-secondary);
+    border-top: 0.5px solid var(--border);
+    background: var(--bg-primary);
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    .hero { padding: 2.5rem 1rem 2rem; }
+    main { padding: 1.5rem 1rem 3rem; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="#">
+    <div class="nav-avatar">PA</div>
+    Peter Ananth
+  </a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#certs">Certifications</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-avatar">PA</div>
+  <h1>P N Peter Ananth</h1>
+  <p class="hero-sub">Aspiring Full-Stack Developer &nbsp;·&nbsp; Chennai, India</p>
+  <div class="hero-badges">
+    <span class="badge badge-purple">Java</span>
+    <span class="badge badge-teal">Python</span>
+    <span class="badge badge-coral">SQL</span>
+    <span class="badge badge-purple">Web Dev</span>
+    <span class="badge badge-amber">Full-Stack</span>
+    <span class="badge badge-teal">C++</span>
+  </div>
+  <div class="hero-contact">
+    <a class="contact-link" href="mailto:peterananth5002@gmail.com">✉ peterananth5002@gmail.com</a>
+    <a class="contact-link" href="https://github.com/peter-ananth" target="_blank">⌥ github.com/peter-ananth</a>
+    <a class="contact-link" href="https://linkedin.com/in/peter-ananth-600bb5317" target="_blank">in LinkedIn</a>
+    <span class="contact-link">☏ +91-7092070364</span>
+  </div>
+</div>
+
+<main>
+
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-num">3</div><div class="stat-lbl">GitHub repos</div></div>
+    <div class="stat-card"><div class="stat-num">8.22</div><div class="stat-lbl">GPA / 10</div></div>
+    <div class="stat-card"><div class="stat-num">2+</div><div class="stat-lbl">Hackathons</div></div>
+  </div>
+
+  <section id="about">
+    <div class="section-heading">About</div>
+    <p class="about-text">
+      I'm a Computer Science undergraduate at SRM Easwari Engineering College, Chennai, with a strong foundation in Java, Python, SQL, and web technologies. I'm passionate about building full-stack applications and data-driven solutions that tackle real-world problems — from helping farmers connect directly with buyers to optimizing ocean shipping routes using live weather data. I actively participate in hackathons and workshops to stay at the edge of emerging tech.
+    </p>
+  </section>
+
+  <section id="skills">
+    <div class="section-heading">Skills</div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-dot" style="background: var(--purple-50)">☕</div>
+        <div class="skill-label">Java & C++</div>
+        <div class="skill-desc">Data structures, OOP, algorithm design</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-dot" style="background: var(--teal-50)">🐍</div>
+        <div class="skill-label">Python</div>
+        <div class="skill-desc">Programming, problem solving, AI/ML projects</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-dot" style="background: var(--coral-50)">◻</div>
+        <div class="skill-label">Web Technologies</div>
+        <div class="skill-desc">HTML, CSS, JavaScript — responsive & scalable UIs</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-dot" style="background: var(--amber-50)">🗄</div>
+        <div class="skill-label">MySQL</div>
+        <div class="skill-desc">Database design, SQL queries, relational schemas</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-dot" style="background: var(--blue-50)">⚙</div>
+        <div class="skill-label">Full-Stack Dev</div>
+        <div class="skill-desc">End-to-end application architecture & deployment</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-heading">Projects</div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-title">Ocean Route Optimization</div>
+          <span class="project-tag">AI/ML</span>
+        </div>
+        <div class="project-desc">AI-powered system that optimizes ship routes using real-time weather and maritime data for safer, more efficient navigation across global ports.</div>
+        <div class="project-lang"><span class="lang-dot"></span> Python</div>
+        <a class="gh-link" href="https://github.com/peter-ananth/ocean-route-optimization" target="_blank">View on GitHub →</a>
+      </div>
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-title">Farmer's Hub</div>
+          <span class="project-tag">Web</span>
+        </div>
+        <div class="project-desc">A marketplace website enabling farmers to list and sell their produce directly to buyers, cutting out the middleman and improving fair pricing.</div>
+        <div class="project-lang"><span class="lang-dot" style="background: var(--blue-200)"></span> Web Technologies</div>
+        <a class="gh-link" href="https://github.com/peter-ananth" target="_blank">View on GitHub →</a>
+      </div>
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-title">Trade Bot</div>
+          <span class="project-tag">Automation</span>
+        </div>
+        <div class="project-desc">An automated trading bot built in Python, exploring algorithmic trading strategies and data-driven decision making.</div>
+        <div class="project-lang"><span class="lang-dot"></span> Python</div>
+        <a class="gh-link" href="https://github.com/peter-ananth/trade-bot" target="_blank">View on GitHub →</a>
+      </div>
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-title">Data Pipeline Env</div>
+          <span class="project-tag">Data</span>
+        </div>
+        <div class="project-desc">A data pipeline environment project focused on building scalable data ingestion, processing, and transformation workflows.</div>
+        <div class="project-lang"><span class="lang-dot"></span> Python</div>
+        <a class="gh-link" href="https://github.com/peter-ananth/DataPipelineEnv" target="_blank">View on GitHub →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="section-heading">Education</div>
+    <div class="edu-card">
+      <div class="edu-icon">🎓</div>
+      <div>
+        <div class="edu-title">Bachelor of Engineering — Computer Science and Engineering</div>
+        <div class="edu-sub">SRM Easwari Engineering College, Chennai, India</div>
+        <span class="edu-gpa">GPA: 8.22 / 10</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="certs">
+    <div class="section-heading">Certifications</div>
+    <div class="list-cards">
+      <div class="list-item">
+        <div class="list-icon" style="background: var(--purple-50)">📜</div>
+        <div>
+          <div class="list-name">Java Concepts</div>
+          <div class="list-org">Infosys Springboard</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="list-icon" style="background: var(--teal-50)">🗄</div>
+        <div>
+          <div class="list-name">SQL and Relational Databases 101</div>
+          <div class="list-org">Online Certification</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-heading">Workshops & Hackathons</div>
+    <div class="list-cards">
+      <div class="list-item">
+        <div class="list-icon" style="background: var(--amber-50)">🤖</div>
+        <div>
+          <div class="list-name">AI Tools Workshop</div>
+          <div class="list-org">CIT</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="list-icon" style="background: var(--coral-50)">🚀</div>
+        <div>
+          <div class="list-name">Zero Gravity Hackathon</div>
+          <div class="list-org">SRM Easwari Engineering College</div>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="list-icon" style="background: var(--blue-50)">🏆</div>
+        <div>
+          <div class="list-name">Smart India Hackathon</div>
+          <div class="list-org">National Level</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  &copy; 2026 P N Peter Ananth &nbsp;·&nbsp; Built with care
+</footer>
+
+</body>
+</html>
